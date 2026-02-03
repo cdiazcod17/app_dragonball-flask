@@ -22,10 +22,6 @@ def register_form():
     email = request.form.get('email')
     password = request.form.get('password') 
     verify_password = request.form.get('verify_password') 
-    print(username)
-    print(email)
-    print(password)
-    print(verify_password)
     
     if not username or not email or not password or not verify_password:
         flash('Todos los campos son obligatorios','danger')
