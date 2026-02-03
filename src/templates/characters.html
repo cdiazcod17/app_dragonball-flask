@@ -1,0 +1,83 @@
+{% extends 'layout.html'%}
+
+{% block title %} {{ title }}{% endblock %}
+{% block content %}
+<nav style="
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 15px;
+    background: #2c3e50;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+">
+    
+    <a href="{{ url_for('index') }}" style="
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+    " 
+    onmouseover="this.style.background='#34495e';"
+    onmouseout="this.style.background='none';">
+        Inicio
+    </a>
+    
+    <a href="{{ url_for('route_characters.characters_view') }}" style="
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+    " 
+    onmouseover="this.style.background='#34495e';"
+    onmouseout="this.style.background='none';">
+        Ver personajes
+    </a>
+        <a href="{{ url_for('route_profile.dashboard') }}" style="
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+    " 
+    onmouseover="this.style.background='#34495e';"
+    onmouseout="this.style.background='none';">
+        Mi perfil
+    </a>
+    
+    <h4 style="color: #e74c3c;padding: 10px 20px">Bienvenido {{ user_nickname }}</h4>
+        <a href="{{ url_for('route_auth.logout') }}" style="
+            color: #e74c3c;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: 1px solid #e74c3c;
+        " 
+        onmouseover="this.style.background='#e74c3c';this.style.color='white';"
+        onmouseout="this.style.background='none';this.style.color='#e74c3c';">
+            Logout
+        </a>
+    
+</nav>
+<div>
+    <form action="{{url_for('route_characters.characters_view')}}" method="GET">
+        <input type="text" name="q" value="{{request.args.get('q','')}}" placeholder="Ingresa el nombre del personaje">
+        <button type="submit">Buscar</button>
+    </form>
+</div>
+<div class="characters-grid">
+    {% for char in characters %}
+        <article class="character-card">
+            <div class="char-image">
+                <img src="{{ char.image }}" alt="{{ char.name }}" loading="lazy">
+            </div>
+            <div class="char-info">
+                <h3 class="char-name">{{ char.name }}</h3>
+                <div class="char-stats">
+                    <span class="stat-ki">KI: {{ char.ki }}</span>
+                    <span class="stat-race">{{ char.race }}</span>
+                </div>
+                <p class="char-desc">{{ char.description[:120] }}...</p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+{% endblock %}

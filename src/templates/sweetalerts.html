@@ -1,0 +1,17 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<script>
+Swal.fire({
+    position: 'top-end',
+    icon: "{{ 'error' if category == 'danger' else category }}",
+    title: "{{ category.title() }}",
+    text: "{{ message }}",
+    timer: 4000,
+    showConfirmButton: false,
+    toast: true
+});
+</script>
+{% endfor %}
+{% endif %}
+{% endwith %}

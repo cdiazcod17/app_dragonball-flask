@@ -1,0 +1,30 @@
+{% extends 'layout.html'%}
+
+{% block title%} {{ title }}{% endblock %}
+{% block content %}
+<div class="form">
+    <h1>Crear nueva cuenta</h1>
+    <form action="{{ url_for('route_auth.register_form') }}" method="post">
+        <div>
+            <label for="username">Nombre</label>
+            <input type="text" id="username" name="username" placeholder="Pedro Murcia" required>
+        </div>
+        <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+        </div>
+
+        <div>
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" required>
+        </div>
+        <div>
+            <label for="verify_password">Confirmar Contraseña</label>
+            <input type="password" id="verify_password" name="verify_password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit">Registrar</button>
+    </form>
+    <p>Ya tienes cuenta?<a href="{{url_for('route_auth.login_form')}}">Iniciar sesion</a></p>
+</div>
+{% endblock %}
